@@ -1,10 +1,10 @@
 [HOME](home)
 
 Style
-* Corporate Design
+* [Corporate Design](https://github.com/HB0N0/StallDocumentation/wiki/Corporate-Design)
 
 Websocket - Basics
-* Connecting
+* [Connecting](https://github.com/HB0N0/StallDocumentation/wiki/Mit-Websocket-verbinden)
 * Client Account
 * Audio Playback / Queue
 * SmartHome
