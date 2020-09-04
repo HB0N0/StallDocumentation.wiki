@@ -7,6 +7,9 @@ Unsere wichtigste Farben sind [hier](https://coolors.co/ffd98f-fcbf49-f6a543-e74
 Zusätzlich sind einige extra Farben für Profile vorgesehen. (werden noch hinzugefügt)
 
 ## Schriftarten
-### Montserrat
-Die Hauptschriftart ist die Google-Font [Montserrat](https://fonts.google.com/specimen/Montserrat). Diese sollte in allen Texten verwendet werden.
-Für Überschriften ist die Bold-Version "Montserrat Bold" vorgesehen. `font-weight: 700`
+![Montserrat](https://github.com/HB0N0/StallDocumentation/raw/master/montserrat-regular.png)   
+Die Hauptschriftart ist die Google-Font [Montserrat](https://fonts.google.com/specimen/Montserrat). Diese sollte in allen Texten verwendet werden.  
+
+![Montserrat Bold](https://github.com/HB0N0/StallDocumentation/raw/master/montserrat-bold.png)   
+Für Überschriften ist die Bold-Version "Montserrat Bold" vorgesehen. `font-weight: 700`   
+  
