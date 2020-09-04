@@ -1,7 +1,7 @@
 [HOME](home)
 
 Style
-* [Corporate Design](https://github.com/HB0N0/StallDocumentation/wiki/Corporate-Design)
+* [Style Richtlinien](https://github.com/HB0N0/StallDocumentation/wiki/Corporate-Design)
 
 Websocket - Basics
 * [Connecting](https://github.com/HB0N0/StallDocumentation/wiki/Mit-Websocket-verbinden)
