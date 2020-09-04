@@ -1,0 +1,1 @@
+Moin hier im Wiki soll eine Dokumention entstehen, mit den wichtigsten funktionen der Stall App. Fehlende Seiten werden noch ergänzt
