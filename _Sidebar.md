@@ -6,7 +6,7 @@ Style
 Websocket - Basics
 * [Connecting](https://github.com/HB0N0/StallDocumentation/wiki/Mit-Websocket-verbinden)
 * Client Account
-* Audio Playback / Queue
+* [Audio Playback / Queue](https://github.com/HB0N0/StallDocumentation/wiki/Audio-Queue)
 * SmartHome
 * Led Controls
 
