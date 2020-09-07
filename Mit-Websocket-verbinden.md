@@ -1,5 +1,7 @@
 Der Websocket wird mittels [SocketIo](https://socket.io/docs/) betrieben, deshalb ist Socketio clientseitig auch zwingend erforderlich.
 
+Für die Verbindung von Webanwendungen sollte auf unsere Bibliothek `StallConnection` zurückgegriffen werden. [Dokumentation](https://github.com/HB0N0/StallDocumentation/wiki/JavaScript-SocketIO-Client)
+
 Der Zugriff ist standartmäßig konfiguriert und auf Port 80 am Server erreichbar.
 ```javascript
 const socket = io('/');
