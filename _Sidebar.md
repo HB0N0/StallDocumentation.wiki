@@ -5,7 +5,7 @@
 
 **Websocket - Basics**
 * [Connecting](https://github.com/HB0N0/StallDocumentation/wiki/Mit-Websocket-verbinden)
-* Client Account
+* [JS Client](https://github.com/HB0N0/StallDocumentation/wiki/JavaScript-SocketIO-Client)
 * [Audio Playback / Queue](https://github.com/HB0N0/StallDocumentation/wiki/Audio-Queue)
 * SmartHome
 * Led Controls
