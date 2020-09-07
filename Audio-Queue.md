@@ -1,4 +1,4 @@
-### Functionalitys
+### Functions
 - Connect as Master Device (the "DJ")
 - Remotely control playback on Masterdevice
 - control Volume
