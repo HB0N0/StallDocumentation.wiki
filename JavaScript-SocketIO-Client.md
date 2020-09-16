@@ -2,6 +2,7 @@ Für die einfachere Implementierung der echtzeit Server Verbindung in neue Web-A
 Diese verwaltet alles was mit dem Nutzer zu tun hat:
 * Verbindung, Wiederverbindung (SocketIo)
 * Nutzeridentifikation und Wiedererkennung
+* Nutzerdaten lesen / schreiben
 * automatischer Login in Spiele
 
 ## Einbindung
@@ -45,7 +46,7 @@ socket.on('greetings', (data)=>{...});
 //...
 ```
 
-### Benutzernamen anzeigen / ändern.
+### `getUsername` / `setUsername` Benutzernamen anzeigen / ändern.
 Da die Daten auf dem Server verwaltet werden, müssen Methoden asynchron angefragt und vom Client erwartet werden. Dazu eignen sich [Promises](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Promise). Jede der Folgenden Methoden liefert deshalbt keinen normalen return-Wert, sondern ein Promise, der den Wert erst etwas später in einer callback-Funktion zurückgibt. Das sieht dann so aus:
 
 ```javascript
@@ -55,7 +56,9 @@ stallapp.getUsername().then(
         console.log("Dein Name ist: " + name);
     }
 );
+```
 
+```javascript
 //The Promise can also return a positive or negative callback:
 
 //change the username of the current user
@@ -65,11 +68,94 @@ stallapp.setUsername('Alexander M').then(
     ()=>{ console.log('Nutzername unzulässig')}
 );
 
-//get an array of all usernames existig on the server:
+```
 
-stallapp.getUserList().then((usernames)=>{
-   console.log(usernames.join(','))
+### `getUser` - Information über aktuellen Benutzer
+Mittels getUser erhält man ein Objekt mit allen Daten des aktuellen Benutzers, welche in der Datenbank gespeichert sind.   
+{  
+* `client_id` _(String)_:   
+    Die Client-ID, also ein Identifikations-Token, für die aktuelle Verbindung, die mittels eines Cookies immer gleich bleibt.   
+
+* `user_id` _(String)_:   
+    Die User-ID weist einer Verbindung einen Nutzer zu. Normalerweise ist jede Verbindung ein neuer "Nutzer". In manchen fällen müssen mehrere Verbindungen aber über den selben Nutzer-Account verfügen. Zum Beispiel das Android-Backend bekommt die selbe user_id wie die Front-End Socketverbindung.   
+
+* `type` _(String)_:   
+    Der Geräte-Typ der aktuellen Verbindung (`web`|`android`|`led`)   
+
+* `username` _(String)_:   
+    Der aktuelle Benutzername der Verbindung   
+
+* `online` _(Boolean)_:   
+    Status der aktuellen Verbindung, ist aber bei diesem Aufruf ziemlich sicher immmer `true` :)   
+
+* `persistend` _(Boolean)_:   
+    Gibt an ob der aktuelle Client eine persistenter, also ein sich nicht ändernder ist. Das hängt davon ab ob beim Verbinden eine client_id übermittelt wurde, die im Cookie clientseitig gespeichert ist.   
+
+* `data` _(Object)_:   
+    Das Data Object enthält extra Benutzer-Parameter wie zum Beispiel Game-Highscores.   
+
+* `socket_id` _(String)_:   
+    Die socket_id der Verbindung. Ist die gleiche wie wenn man direkt `stallapp.io.id` nutzt.   
+
+* `namespace` _(String)_:   
+    Enthält den Namespace mit dem der Benutzer gerade Verbunden ist.  
+
+* `last_connection` _(String)_:   
+    Datum und Zeit der letzten Verbindung des Clients. Ist also Clientseitig immer der moment in dem die Seite geladen hat.   
+
+* `created_at` _(String)_:   
+    Datum und Zeit wann der Benutzer angelegt wurde, also zum ersten mal eine Verbindung aufgebaut wurde.   
+
+* `id` _(String)_:   
+    Nochmal die user_id
+
+}   
+  
+Beispiel:
+```javascript
+//get an array of all users existig on the server:
+
+stallapp.getUser().then((user)=>{
+   console.log(user);
+   //{ username: "darth_vader", ...
+});
+```
+### `getColor` / `setColor` - Profilfarbe anzeigen / ändern
+Die Profilfarbe ist eine, für jeden Nutzer selbst wählbare Farbe die die visuelle wiedererkennung eines Nutzers erleicherten soll. So wird zum Beispiel der Nutzername in der spezifischen Farbe anzegeigt. Die erlaubten Farben werden durch die Design-Guidlines festgelegt.
+
+```javascript
+stallapp.setColor('red');
+
+stallapp.getColor().then((color)=>{
+   console.log(color);
+   //'red'
 });
 ```
 
+### `getInGame` / `setInGame` - Das aktuelle "Spiel"
+Das aktuelle Spiel wird auch im Nutzerprofil gespeichert. Das ermöglicht das wiederaufnehemn eines Spielstandes nachdem ein Nutzer seine Verbindung unterbrochen hatte. Das aktuelle "Game" ist die Spiel-Id bei mehreren paralell möglichen Spielen auf dem Server.   
+Eine Spiel-Id sieht dann zum Beispiel so aus:
+`cah_asjhkdhas`   
+[**spiel**] + `_` + [**spiel_id**]
 
+Diese Ids sollten aber vorallem Serverseitig verwendet werden.
+```javascript
+stallapp.setInGame('cah_asjhkdhas');
+
+stallapp.getInGame().then((color)=>{
+   console.log(color);
+   //'cah_asjhkdhas'
+});
+```
+
+### `getUserList` - Liste aller Benutzer auf dem Server
+Diese Funktion liefert ein Array aus Benutzer Objekten. Diese enthalten immer den Nutzernamen und die Profil-Farbe des Nutzers
+
+```javascript
+//get an array of all users existig on the server:
+
+stallapp.getUserList().then((users)=>{
+   console.log(users);
+   //[{ username: "darth_vader", color: '#000000'}, ...]
+});
+```
