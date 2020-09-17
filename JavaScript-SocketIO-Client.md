@@ -187,4 +187,9 @@ stallapp.getData('$.myElement.var1').then((data)=>{
    console.log(data);
    //>>"Testwert"
 });
+
+stallapp.getData('$.myElement.othervar').then((data)=>{
+   console.log(data);
+   //>>null
+});
 ```
