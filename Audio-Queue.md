@@ -61,7 +61,7 @@ Payload:
 
 ```json
 {
-  "val": "[new Volume in percent]",
+  "volume": "[new Volume in percent]",
   "sid": "[SocketId of Master Device]"
 }
 ```
