@@ -193,3 +193,26 @@ stallapp.getData('$.myElement.othervar').then((data)=>{
    //>>null
 });
 ```
+
+Mit getData können auch größere Teile des Objekts ausgelesen werden, das JSON-Object wird dann automatisch als JavaScript Objekt zurückgegeben.
+    
+```javascript
+stallapp.getData('$.myElement').then((data)=>{
+   console.log(data);
+   //>>{var1: "Testwert"}
+});
+```
+   
+Um Daten aus dem Objekt zu löschen, kann einfach der Pfad an einem bestimmten Punkt auf null gesetzt werden.
+
+```javascript
+stallapp.setData('$.myElement.var1', null);
+```
+
+Danach sieht das Server Objekt nur noch so aus:
+
+```json
+{
+    "myElement": {}
+}
+```
