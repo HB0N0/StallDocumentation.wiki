@@ -117,7 +117,7 @@ Beispiel:
 
 stallapp.getUser().then((user)=>{
    console.log(user);
-   //{ username: "darth_vader", ...
+   //>>{ username: "darth_vader", ...
 });
 ```
 ### `getColor` / `setColor` - Profilfarbe anzeigen / ändern
@@ -128,7 +128,7 @@ stallapp.setColor('red');
 
 stallapp.getColor().then((color)=>{
    console.log(color);
-   //'red'
+   //>>'red'
 });
 ```
 
@@ -144,7 +144,7 @@ stallapp.setInGame('cah_asjhkdhas');
 
 stallapp.getInGame().then((color)=>{
    console.log(color);
-   //'cah_asjhkdhas'
+   //>>'cah_asjhkdhas'
 });
 ```
 
@@ -156,6 +156,35 @@ Diese Funktion liefert ein Array aus Benutzer Objekten. Diese enthalten immer de
 
 stallapp.getUserList().then((users)=>{
    console.log(users);
-   //[{ username: "darth_vader", color: '#000000'}, ...]
+   //>>[{ username: "darth_vader", color: '#000000'}, ...]
+});
+```
+
+### `setData` / `getData` - extra Benutzer-Daten speichern
+Um die Benutzerdatenbank möglichst flexibel zu halten, ist noch eine weitere Funktion mit eingebaut:   
+Nutzerbezogene, auf dem Server gespeicherte Objekte, die auch nach einem Neustart des Servers bestehen bleiben. Diese sollen vor allem dem Speichern von Highscores, oder spielbezogene Nutzereinstellungen dienen. Deshalb bitte keine übergroßen JSON-Objekte einspeichern, da das die Datenbankgeschwindigkeit beeinträchtigt.    
+   
+Mittels `setUserdata(path, value)` lassen sich Daten dynamisch zu einem JSON-Objekt in der Datenbank hinzufügen / ändern.
+Hierbei entspricht der `path` dem Pfad des Parameters, der geänderd werden soll. Dieser startet immer mit dem root Element `'$'` und selektiert die Variable dann mittels Punkten als Objektabstufung (wie in den meisten Programmiersprachen). Für erweiterte Nutzung kann man sich sonst noch die [JSON1-Dokumentation](https://www.sqlite.org/json1.html#path_arguments) anschauen, mithilfe der die Daten gespeichert werden.
+   
+```javascript
+stallapp.setData('$.myElement.var1', "Testwert");
+```
+   
+in der Datenbank sieht das ganze dann so aus:
+
+```json
+{
+    "myElement": {
+        "var1": "Testwert"
+    }
+}
+```
+mittels `getData(path)` lassen sich Daten auch wieder auslesen.
+
+```javascript
+stallapp.getData('$.myElement.var1').then((data)=>{
+   console.log(data);
+   //>>"Testwert"
 });
 ```
