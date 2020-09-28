@@ -11,7 +11,7 @@
 * Led Controls
 
 **Android**
-* [JsInterface](https://github.com/HB0N0/StallDocumentation/wiki/Android-JavascriptInterface)
+* [Java Funktionen aus JavaScript aufrufen](https://github.com/HB0N0/StallDocumentation/wiki/Android-JavascriptInterface)
 
 **Games**
 
