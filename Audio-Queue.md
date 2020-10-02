@@ -204,7 +204,7 @@ If a client reconnects and was DJ the last time he was connected the server send
 
 ```json
 {
-  "success": "[success_state]"
+  "status": "[success_state]"
 }
 ```
 
