@@ -127,7 +127,7 @@ Payload:
 **`request_dj`**
 
 Should be sent from the backend socket (android layer), which will also emit playbackchange.
-
+The Server responds to this client with a **`request_dj_callback`** which has {state: 200} as payload on a successful connect. See below for more information.
 Payload:
 
 ```json
@@ -193,3 +193,24 @@ Error Codes:
 | `300` | No Spotify Connection. The Spotify SDK cannot access the Spotify App |
 | `404` | Song not found. This track isnt playable on the client               |
 | ...   | Other errorcodes can be added if necessary                           |
+
+
+**`request_dj_callback`**
+
+This event is sent every time something has changed with the current DJ.   
+If for example a new client wants to be DJ he becomes a callback with the success (200) of this operation.   
+Also if already another device is registered as DJ, the Server sends to this old device the same event with a disconnect (410) paylod.   
+If a client reconnects and was DJ the last time he was connected the server sends him a successful (200) request_dj_callback on connect.
+
+```json
+{
+  "success": "[success_state]"
+}
+```
+
+| success_state | description                                                                               |
+|-------|---------------------------------------------------------------------------------------------------|
+| `200` | success, you are the new dj device                                                                |
+| `403` | Forbidden, you have no permission to be dj at this time **not implemented yet!**                  |
+| `410` | you aren't the dj anymore, will be emitted to the old client if a new device registers as DJ      |
+| ...   | Other errorcodes can be added if necessary                                                        |
