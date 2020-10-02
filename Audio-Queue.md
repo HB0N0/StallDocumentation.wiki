@@ -198,7 +198,7 @@ Error Codes:
 **`request_dj_callback`**
 
 This event is sent every time something has changed with the current DJ.   
-If for example a new client wants to be DJ he becomes a callback with the success (200) of this operation.   
+If for example a new client wants to be DJ he becomes a callback with the success (201) of this operation.   
 Also if already another device is registered as DJ, the Server sends to this old device the same event with a disconnect (410) paylod.   
 If a client reconnects and was DJ the last time he was connected the server sends him a successful (200) request_dj_callback on connect.
 
@@ -210,7 +210,8 @@ If a client reconnects and was DJ the last time he was connected the server send
 
 | success_state | description                                                                               |
 |-------|---------------------------------------------------------------------------------------------------|
-| `200` | success, you are the new dj device                                                                |
+| `201` | success, you are the new dj device (first connect)                                                |
+| `200` | success, you are the dj device agian (after reconnect)                                            |
 | `403` | Forbidden, you have no permission to be dj at this time **not implemented yet!**                  |
 | `410` | you aren't the dj anymore, will be emitted to the old client if a new device registers as DJ      |
 | ...   | Other errorcodes can be added if necessary                                                        |
