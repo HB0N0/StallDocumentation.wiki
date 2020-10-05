@@ -33,3 +33,32 @@ Deaktiviert/Aktiviert das Display-Timeout. Damit bleibt solange die StallApp ge�
 
 ### `openSettings()`   
 Startet die Settings-Activity über der Main-Activity. Hier können App-Spezifische Einstellungen bearbeitet werden, wie zum Beispiel die Server IP.
+
+### `exitApp()`
+Die Android App beenden. Wird z.B. bei einem BackButtonEvent Aufgerufen, wenn in der Website nicht mehr zurück gegangen werden kann.
+
+## Java Events für die Website
+Die hier Dokumentierten Java Events müssen an die Webview Website weitergegeben werden. Die Website gibt `true` oder `false` zurück, je nachdem ein Event innerhalb der Seite behandelt wurde oder nicht. Am besten eine funktion anlegen, die überprüft ob das StallApp Modul in der Website geladen ist.
+```javascript
+function triggerWebEvent(String name, ValueCallback callback){
+    webView.evaluateJavascript("(()=>{if(typeof stallapp !== 'undefined'){return stallapp.trigger(" + name + ")}else{return false})()", callback);
+}
+```
+
+### `deviceBackButton`
+Wenn die zurück Taste des Smartphones an die Website weitergeleitet wird, kann diese selber Dialoge schließen oder zwischen Seiten navigieren. Dazu muss jeder zurück-Event erstmal an die Website weitergeleitet werden:
+```kotlin
+//@override
+//onDeviceBackbutton ... {
+    triggerWebEvent('deviceBackButton', new ValueCallback<Boolean>() {
+        @Override
+        public void onReceiveValue(Boolean v) {
+            if(v == true){
+                //Event is handled by the Website, do nothing
+            }else{
+                //Event is not handled by the Website, call either Webview.goBack() or close App
+            }
+        }
+    }))
+... }
+```
