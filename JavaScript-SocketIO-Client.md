@@ -45,7 +45,7 @@ socket.emit('hello', {somecooldata: 'testtest12'});
 socket.on('greetings', (data)=>{...});
 //...
 ```
-
+## Methoden
 ### `getUsername` / `setUsername` Benutzernamen anzeigen / ändern.
 Da die Daten auf dem Server verwaltet werden, müssen Methoden asynchron angefragt und vom Client erwartet werden. Dazu eignen sich [Promises](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Promise). Jede der Folgenden Methoden liefert deshalbt keinen normalen return-Wert, sondern ein Promise, der den Wert erst etwas später in einer callback-Funktion zurückgibt. Das sieht dann so aus:
 
@@ -216,3 +216,10 @@ Danach sieht das Server Objekt nur noch so aus:
     "myElement": {}
 }
 ```
+## Events
+Events können mit `stallapp.on({eventname}, {funktion})` behandelt werden. Ein Event-Listener kann mit stallapp.off({eventname}, {funktion (optional)} auch wieder entfernt werden.
+
+| event              | payload | description                                                                                                                |
+|--------------------|---------|----------------------------------------------------------------------------------------------------------------------------|
+| `deviceBackButton` | `none`  | Wird aufgerufen, wenn auf einem Android Gerät die Zurück Taste gedrückt wird, funktioniert aber nur innerhalb der StallApp |
+|                    |         |                                                                                                                            |
