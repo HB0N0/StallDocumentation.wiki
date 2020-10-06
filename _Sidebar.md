@@ -12,6 +12,7 @@
 
 **Android**
 * [Android JavaScript Interface](https://github.com/HB0N0/StallDocumentation/wiki/Android-Javascript-Interface)
+* [Caching](https://github.com/HB0N0/StallDocumentation/wiki/App-Caching)
 
 **Games**
 
