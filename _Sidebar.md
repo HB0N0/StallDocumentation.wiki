@@ -16,8 +16,8 @@
 
 **Games**
 
-CardsAgainstHumanity
-* [Decks erstellen](https://github.com/HB0N0/StallDocumentation/wiki/Cah-Deck-erstellen)
+- CardsAgainstHumanity
+    * [Decks erstellen](https://github.com/HB0N0/StallDocumentation/wiki/Cah-Deck-erstellen)
 
 
 _missing links coming soon_
