@@ -13,3 +13,20 @@ Der Server antwortet normalerweise mit einem [Cache-Control](https://developer.m
    
 
 ![Cache System](https://github.com/HB0N0/StallDocumentation/raw/master/cache_scheme.png)
+
+## Implementation
+
+### last_commit hash
+[HB0N0 - 20.10.2020]    
+    
+    
+Version Daten finden sich ab jetzt unter:   
+```http://[server-ip]/version```       
+    
+Diese HTTP-Abfrage liefert ein JSON-Objekt mit dem git-commit-hash. Die Antwort sieht wiefolgt aus:
+```json
+{
+   "last_commit":"b0d41fa722ca0337d77899766e2c7574cf6cd8d6"
+}
+```
+Bei Bedarf können so auch einfach noch andere Werte hinzugefügt werden. Zum Beispiel die aktuelle release-Version der Stall Android-App. Somit könnten Nutzer auch offline - bei nur der Verbindung mit dem Server - über Updates benachrichtigt werden. Das hat aktuell aber noch nicht die höchste Priorität, da die App ja genauso über den Playstore geupdatet werden kann, und die offizielle Playstore Version vermutlich nicht mit einer .apk-Datei von einem nicht verfizierten Server überschrieben werden kann.
