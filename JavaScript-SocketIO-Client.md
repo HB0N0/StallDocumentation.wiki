@@ -156,7 +156,7 @@ Diese Funktion liefert ein Array aus Benutzer Objekten. Diese enthalten immer de
 
 stallapp.getUserList().then((users)=>{
    console.log(users);
-   //>>[{ username: "darth_vader", color: '#000000'}, ...]
+   //>>[{ username: "darth_vader", color: 'black'}, ...]
 });
 ```
 
@@ -219,7 +219,8 @@ Danach sieht das Server Objekt nur noch so aus:
 ## Events
 Events können mit `stallapp.on({eventname}, {funktion})` behandelt werden. Ein Event-Listener kann mit stallapp.off({eventname}, {funktion (optional)} auch wieder entfernt werden.
 
-| event              | payload | description                                                                                                                |
-|--------------------|---------|----------------------------------------------------------------------------------------------------------------------------|
-| `deviceBackButton` | `none`  | Wird aufgerufen, wenn auf einem Android Gerät die Zurück Taste gedrückt wird, funktioniert aber nur innerhalb der StallApp |
-|                    |         |                                                                                                                            |
+| event              | payload    | description                                                                                                                                                     |
+|--------------------|------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `deviceBackButton` | `none`     | Wird aufgerufen, wenn auf einem Android Gerät die Zurück Taste gedrückt wird, funktioniert aber nur innerhalb der StallApp                                      |
+| `username:change`  | `username` | Wird aufgerufen wenn lokal der Nutzername geändert wird. Das Event wird nicht vom Server ausgelöst und ist daher bis jetzt nicht von anderen Geräten aufrufbar. |
+| `color:change`     | `color`    | Genau wie beim `username:change` gibt jedoch bei einer Änderung die neue Farbe zurück.                                                                          |
