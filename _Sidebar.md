@@ -12,6 +12,7 @@
 
 **Android**
 * [Android JavaScript Interface](https://github.com/HB0N0/StallDocumentation/wiki/Android-Javascript-Interface)
+* [DJ Service](https://github.com/HB0N0/StallDocumentation/wiki/DJ-Service)
 * [Caching](https://github.com/HB0N0/StallDocumentation/wiki/App-Caching)
 
 **Games**
