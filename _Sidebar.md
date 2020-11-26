@@ -1,21 +1,22 @@
-[HOME](home)
+[**HOME**](home)
 
-**Style**
+**:art: Style**
 * [Style Richtlinien](https://github.com/HB0N0/StallDocumentation/wiki/Corporate-Design)
 
-**Websocket - Basics**
+**:satellite: Websocket - Basics**
 * [Connecting](https://github.com/HB0N0/StallDocumentation/wiki/Mit-Websocket-verbinden)
 * [Js-Client **StallConnection**](https://github.com/HB0N0/StallDocumentation/wiki/JavaScript-SocketIO-Client)
 * [Audio Playback / Queue](https://github.com/HB0N0/StallDocumentation/wiki/Audio-Queue)
 * SmartHome
 * Led Controls
 
-**Android**
+**:iphone: Android**
+* [App im Playstore :link:](https://play.google.com/store/apps/details?id=de.jonasapps.stallapp)
 * [Android JavaScript Interface](https://github.com/HB0N0/StallDocumentation/wiki/Android-Javascript-Interface)
 * [DJ Service](https://github.com/HB0N0/StallDocumentation/wiki/DJ-Service)
 * [Caching](https://github.com/HB0N0/StallDocumentation/wiki/App-Caching)
 
-**Games**
+**:video_game: Games**
 
 - CardsAgainstHumanity
     * [Decks erstellen](https://github.com/HB0N0/StallDocumentation/wiki/Cah-Deck-erstellen)
