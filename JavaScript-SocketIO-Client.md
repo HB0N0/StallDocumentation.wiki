@@ -224,3 +224,4 @@ Events können mit `stallapp.on({eventname}, {funktion})` behandelt werden. Ein 
 | `deviceBackButton` | `none`     | Wird aufgerufen, wenn auf einem Android Gerät die Zurück Taste gedrückt wird, funktioniert aber nur innerhalb der StallApp                                      |
 | `username:change`  | `username` | Wird aufgerufen wenn lokal der Nutzername geändert wird. Das Event wird nicht vom Server ausgelöst und ist daher bis jetzt nicht von anderen Geräten aufrufbar. |
 | `color:change`     | `color`    | Genau wie beim `username:change` gibt jedoch bei einer Änderung die neue Farbe zurück.                                                                          |
+| `avatar:change`     | `avatar_config`    | Genau wie beim `username:change` gibt jedoch bei einer Änderung die aktuelle Avatar-Konfiguration zurück.                                                                          |
