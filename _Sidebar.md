@@ -2,6 +2,7 @@
 
 **:art: Style**
 * [Style Richtlinien](https://github.com/HB0N0/StallDocumentation/wiki/Corporate-Design)
+* [Avataaars verwenden](https://github.com/HB0N0/StallDocumentation/wiki/Avatars-einbinden)
 
 **:satellite: Websocket - Basics**
 * [Connecting](https://github.com/HB0N0/StallDocumentation/wiki/Mit-Websocket-verbinden)
