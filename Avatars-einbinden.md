@@ -58,3 +58,7 @@ var svg = Avataaars.create({
     hairColor: "blonde"
 });
 ```
+
+### Nutzer Einstellungen verwenden
+Um den Avatars eines Nutzers auszulesen und zu verwenden benötigt man den Javascript Client StallConnection.    
+[Avatars auslesen über den Websocket](https://github.com/HB0N0/StallDocumentation/wiki/JavaScript-SocketIO-Client#getavatar--setavatar---den-avatar-des-nutzers-auslesen)
