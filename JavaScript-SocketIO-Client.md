@@ -132,6 +132,47 @@ stallapp.getColor().then((color)=>{
 });
 ```
 
+### `getAvatar` / `setAvatar` - Den Avatar des Nutzers auslesen   
+Der Avatar eines Users wird auf dem Server als JSON konfiguration gespeichert. Diese Methode ist relativ robust zu eventuellen änderung an der svg-generierung. Die aktuelle Konfigurtion des Clients lässt sich mit getAvatar auslesen und mit setAvatar überschreiben.
+```javascript
+stallapp.getAvatar().then((config)=>{
+   let svg = Avataaars.create(config);
+});
+
+// Set the User Avatar (not recommened from third party applications)
+let config = {
+   clothing: "hoodie",
+};
+stallapp.setAvatar(config);
+```
+Will man den Avatar von anderen Nutzern anzeigen, muss deren Avatar konfiguration aus der Datenbank gelesen werden. Da die Konfiguration in der Datenbank ein wenig komprimiert gespeichert ist muss man, befor man die Konfiguration verwenden kann diese wieder entpacken:
+```javascript
+stallapp.getUser().then((user_db_row)=>{
+    let encoded_avatar = user_db_row.avatar; //This is no valid Avatar configuration
+    let config = stallapp.parseAvatarData(encoded_avatar); // get configuration from encoded Data
+    var svg = Avataaars.create(config);
+});
+```
+Als erweiterte Funktion lässt sich der Avatar eines Nutzers auch anpassen, ohne das diese änderung auf dem Server gespeichert wird.    
+Im Folgenden wird dem Avatar eine lachender Mund hinzugefügt:
+```javascript
+// All parameters specified in the extra config will overwrite the users self configured values
+var extraconfig = {
+    mouth: 'smile',
+    eyes: 'happy'
+}
+stallapp.getUser().then((user_db_row)=>{
+    let config = stallapp.parseAvatarData(user_db_row.avatar, extraconfig);
+    var happy_svg = Avataaars.create(config);
+
+});
+
+// or simple:
+stallapp.getAvatar(extraconfig).then((config)=>{
+   var happy_svg = Avataaars.create(config);
+});
+```
+
 ### `getInGame` / `setInGame` - Das aktuelle "Spiel"
 Das aktuelle Spiel wird auch im Nutzerprofil gespeichert. Das ermöglicht das wiederaufnehemn eines Spielstandes nachdem ein Nutzer seine Verbindung unterbrochen hatte. Das aktuelle "Game" ist die Spiel-Id bei mehreren paralell möglichen Spielen auf dem Server.   
 Eine Spiel-Id sieht dann zum Beispiel so aus:
