@@ -19,6 +19,24 @@ Should fire every time the Music ist played, paused, skipped or seeked. This eve
 
 Payload:
 
+**NEW:**
+```json
+{
+  "artist": "Planetshakers",
+  "artistId": "spotify:????",
+  "duration": 244333,
+  "track": "Nothing Is Impossible (Featuring Israel Houghton)",
+  "trackId": "spotify:track:5uj2wWw0gnNqkVqGNWbGrf",
+  "playbackPosition": 195,
+  "playState": true,
+  "timeSent": 1597925160532,
+  "playpauseEn": true,
+  "prevskipEn": true,
+  "volumechangeEn": false
+}
+```
+
+**OLD:**
 ```json
 {
   "album": "Nothing Is Impossible",
@@ -33,9 +51,6 @@ Payload:
   "position": 195,
   "timeSent": 1597925160532,
   "track": "Nothing Is Impossible (Featuring Israel Houghton)",
-  "playpauseEn": true,
-  "prevskipEn": true,
-  "volumechangeEn": false
 }
 ```
 
