@@ -32,7 +32,10 @@ Payload:
   "playstate": true,
   "position": 195,
   "timeSent": 1597925160532,
-  "track": "Nothing Is Impossible (Featuring Israel Houghton)"
+  "track": "Nothing Is Impossible (Featuring Israel Houghton)",
+  "playpauseEn": true,
+  "prevskipEn": true,
+  "volumechangeEn": false
 }
 ```
 
