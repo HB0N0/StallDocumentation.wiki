@@ -145,11 +145,16 @@ Payload:
 **`request_dj`**
 
 Should be sent from the backend socket (android layer), which will also emit playbackchange.
-The Server responds to this client with a **`request_dj_callback`** which has {state: 200} as payload on a successful connect. See below for more information.
-Payload:
+The Server responds to this client with a **`request_dj_callback`** which has {state: 200} as payload on a successful connect. See below for more information.    
+Sample usage:
 
-```json
-{}
+```javascript
+//(default) registers the current socket as the dj
+socket.emit('request_dj');
+socket.emit('request_dj', 100); 
+
+// unset the current DJ manually, works only from the dj-socket
+socket.emit('request_dj', 0);  
 ```
 
 
